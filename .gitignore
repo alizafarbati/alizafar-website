@@ -25,3 +25,7 @@ yarn-error.log*
 node_modules/
 .cache/
 dist/
+# Environment / secrets
+.env
+.env.*
+!.env.example
