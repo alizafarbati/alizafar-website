@@ -1,16 +1,17 @@
 # Ali Zafar — AI Strategist & Digital Product Creator
 
-[![GitHub](https://img.shields.io/badge/GitHub-AliZafar780-181717?style=flat&logo=github)](https://github.com/AliZafar780)
-[![Twitter](https://img.shields.io/badge/Twitter-@AliZafarAI-1DA1F2?style=flat&logo=twitter)](https://twitter.com/AliZafarAI)
+[![Live Site](https://img.shields.io/badge/Live-alizafarbati.github.io%2Falizafar--website-d4a853?style=flat&logo=github)](https://alizafarbati.github.io/alizafar-website/)
+[![GitHub](https://img.shields.io/badge/GitHub-alizafarbati-181717?style=flat&logo=github)](https://github.com/alizafarbati)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat)](#license)
+[![No Build](https://img.shields.io/badge/build-none%20required-brightgreen?style=flat)](#quick-start)
 
-> **Personal portfolio and brand website** — A modern, responsive, single-page portfolio showcasing AI strategy services, digital products, consulting, and educational content. Built with a custom dark theme, glass-morphism UI, and smooth scroll animations.
+> **Personal portfolio and brand website** — A responsive, single-page site showcasing AI strategy services, digital products, consulting, and educational content. Custom dark theme, glass-morphism UI, and scroll-driven animations. No framework, no build step.
 
 ---
 
 ## Live Demo
 
-**→ [alizafar780.github.io](https://alizafar780.github.io/)**
+**→ [alizafarbati.github.io/alizafar-website](https://alizafarbati.github.io/alizafar-website/)**
 
 ---
 
@@ -23,12 +24,11 @@
 - **Live counter animations** — Stats and numbers animate into view when scrolled to
 - **Custom cursor** — A trailing dot that enlarges over interactive elements (desktop only)
 - **Mobile hamburger menu** — Animated slide-in menu with smooth transitions
-- **Contact form with validation** — Client-side validation with visual feedback and success messages
-- **3 newsletter/product forms** — Free chapter download, newsletter signup, and contact inquiry
-- **SEO optimized** — Open Graph, Twitter Cards, JSON-LD structured data, semantic HTML
-- **Accessibility** — ARIA labels, roles, semantic landmarks, keyboard-navigable
-- **Performance** — Minimal dependencies, optimized CSS, deferred JavaScript, no external bloat
-- **Reduced motion support** — Respects `prefers-reduced-motion` for accessibility
+- **Working contact + subscribe forms** — Client-side validation, then an auto-composed `mailto:` message. Works on static hosting with no backend or third-party form service
+- **SEO optimized** — Open Graph, Twitter Cards, canonical URL, JSON-LD structured data, semantic HTML
+- **Social preview card** — Committed 1200×630 `assets/og-image.png` so link previews render properly
+- **Accessibility** — ARIA labels, roles, semantic landmarks, keyboard-navigable, `prefers-reduced-motion` support
+- **Zero dependencies to install** — only Font Awesome and Google Fonts from CDN
 
 ---
 
@@ -38,7 +38,7 @@
 |:-----------|:--------|
 | **HTML5** | Semantic markup, accessibility, JSON-LD structured data |
 | **CSS3** | Custom properties, flexbox, grid, animations, glass-morphism, responsive design |
-| **JavaScript (ES6+)** | DOM manipulation, Intersection Observer, event delegation, animation frames |
+| **JavaScript (ES6+)** | DOM manipulation, Intersection Observer, event delegation, animation frames, `mailto:` form composition |
 | **Font Awesome 6** | Social media and UI icons |
 | **Google Fonts** | Cormorant Garamond (headings), DM Sans (body), DM Mono (labels) |
 | **GitHub Pages** | Hosting and deployment |
@@ -52,14 +52,12 @@ alizafar-website/
 ├── index.html          # Main HTML file (single-page portfolio)
 ├── style.css           # All styles — variables, layout, components, responsive
 ├── script.js           # All JS — menu, animations, counters, forms, cursor
+├── assets/
+│   └── og-image.png    # 1200×630 social preview card
 ├── README.md           # This file
 ├── LICENSE             # MIT License
 ├── SECURITY.md         # Security policy
-└── .github/            # GitHub metadata (contributing guide, workflows)
-    ├── CODEOWNERS
-    ├── CONTRIBUTING.md
-    ├── SECURITY.md
-    └── workflows/
+└── .github/            # GitHub metadata (CODEOWNERS, CONTRIBUTING, SECURITY, workflows)
 ```
 
 ---
@@ -69,13 +67,11 @@ alizafar-website/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/AliZafar780/alizafar-website.git
+git clone https://github.com/alizafarbati/alizafar-website.git
 cd alizafar-website
 ```
 
 ### 2. Open in browser
-
-Simply open `index.html` in any modern browser:
 
 ```bash
 # macOS
@@ -88,13 +84,32 @@ xdg-open index.html
 start index.html
 ```
 
-No build step, no dependencies, no server required.
+No build step, no dependencies, no server required. For a local server (needed if you want `fetch`/CORS behaviour to match production):
+
+```bash
+python -m http.server 8000
+# then visit http://localhost:8000
+```
 
 ### 3. Make changes
 
 - Edit `index.html` to update content, services, products, testimonials
 - Edit `style.css` to customize colors, spacing, typography
 - Edit `script.js` to modify animations, form behavior, interactivity
+
+---
+
+## Form Behaviour
+
+The site is fully static, so there is no backend to POST to. Instead, each form validates on the client and then composes a `mailto:` URL and opens the visitor's mail client with a pre-filled message — a real submission path with no server and no third-party form service.
+
+| Form | Destination | Subject line |
+|:-----|:------------|:-------------|
+| Contact (`#contactForm`) | `alizafarbati@gmail.com` | `Website enquiry — <service>` |
+| Free chapter (`.free-form`) | `alizafarbati@gmail.com` | `Free chapter request — Prompt Engineering Guide` |
+| Newsletter (`.newsletter-form`) | `alizafarbati@gmail.com` | `Newsletter subscribe` |
+
+To switch to a real form backend later, replace `openMailto(...)` in `script.js` with a `fetch()` POST and keep the existing validation block. The destination address lives in the single `CONTACT_EMAIL` constant at the top of section 6 in `script.js`.
 
 ---
 
@@ -116,11 +131,11 @@ All colors are defined as CSS custom properties in `:root`. Change the accent co
 
 ### Content Updates
 
-1. **Services** — Edit the `.service-card` blocks in `#services` section
-2. **Products** — Edit `.product-card` blocks in `#products` section (update prices, descriptions, badge classes)
+1. **Services** — Edit the `.service-card` blocks in `#services`
+2. **Products** — Edit `.product-card` blocks in `#products` (update prices, descriptions, badge classes)
 3. **Testimonials** — Edit `.testimonial-card` blocks
 4. **Pricing** — Edit `.pricing-tier` blocks
-5. **Blog** — Edit `.article-card` blocks with real article links
+5. **Blog** — Edit `.article-card` blocks; swap the `Coming soon` span for a real `<a href="...">` once posts exist
 
 ### Adding a Real Image
 
@@ -132,21 +147,36 @@ Replace the `.profile-placeholder` with an actual image:
 </div>
 ```
 
+### Regenerating the Social Preview Card
+
+`assets/og-image.png` is 1200×630 (1.91:1). Keep that aspect ratio — platforms crop outside it. If you change the file, update `og:image` and `twitter:image` in `index.html` in the same commit.
+
 ---
 
 ## Deployment
 
-### GitHub Pages (Recommended)
+### GitHub Pages
 
-1. Push to `main` branch of `AliZafar780/alizafar-website`
-2. Go to **Settings → Pages**
-3. Select **Deploy from branch: main** and folder: `/ (root)`
-4. Your site is live at `https://alizafar780.github.io/`
+This site is published as a GitHub Pages **project site**:
+
+| Setting | Value |
+|:--------|:------|
+| Source | Deploy from a branch |
+| Branch | `main` |
+| Folder | `/ (root)` |
+| URL | `https://alizafarbati.github.io/alizafar-website/` |
+
+1. Push to `main` on `alizafarbati/alizafar-website`
+2. **Settings → Pages** → Deploy from branch: `main`, folder `/ (root)`
+3. Site is live at the URL above within a minute or two
+
+> Because the repository is not named `<username>.github.io`, Pages serves it from a `/<repo>/` subpath. All metadata in `index.html` already uses the full subpath URL, so canonical links and previews stay correct.
 
 ### Custom Domain
 
-1. Add a `CNAME` file with your domain (e.g., `alizafar.com`)
-2. Configure your DNS provider with the appropriate records
+1. Add a `CNAME` file containing only your domain (e.g. `alizafar.com`)
+2. Configure DNS `A` records to GitHub Pages IPs (`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`) or a `CNAME` record to `alizafarbati.github.io`
+3. Enable **Enforce HTTPS** in **Settings → Pages**
 
 ---
 
@@ -183,7 +213,6 @@ Replace the `.profile-placeholder` with an actual image:
 - Intersection Observer for animations (avoids layout thrashing)
 - CSS animations over JS where possible
 - No external dependencies except Font Awesome and Google Fonts
-- Minimal file sizes — CSS ~20KB, JS ~10KB
 
 ---
 
@@ -195,14 +224,14 @@ This project is open source under the **MIT License**. See the [LICENSE](LICENSE
 
 ## Connect
 
-- **Twitter / X**: [@AliZafarAI](https://twitter.com/AliZafarAI)
-- **LinkedIn**: [Ali Zafar](https://linkedin.com/in/alizafar780)
-- **YouTube**: [Ali Zafar](https://youtube.com/@alizafar780)
-- **GitHub**: [AliZafar780](https://github.com/AliZafar780)
-- **Email**: [ali@alizafar.com](mailto:ali@alizafar.com)
+- **GitHub**: [@alizafarbati](https://github.com/alizafarbati)
+- **LinkedIn**: [Ali Zafar](https://linkedin.com/in/alizafar)
+- **Instagram**: [@frames.by.alizafar](https://instagram.com/frames.by.alizafar)
+- **YouTube**: [@alizafar780](https://youtube.com/@alizafar780)
+- **Email**: [alizafarbati@gmail.com](mailto:alizafarbati@gmail.com)
 
 ---
 
 <p align="center">
-  <sub>Built with AI tools &middot; Islamabad, Pakistan 🇵🇰</sub>
+  <sub>Built with AI tools · Islamabad, Pakistan 🇵🇰</sub>
 </p>

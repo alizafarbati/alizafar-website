@@ -1071,6 +1071,19 @@ section {
   gap: 6px;
 }
 
+.article-link-soon {
+  color: var(--text-muted);
+  cursor: default;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.article-link-soon:hover {
+  color: var(--text-muted);
+}
+
 /* ============================================
    PRICING
    ============================================ */

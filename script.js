@@ -161,6 +161,21 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 6. FORM SUBMISSION HANDLING
   // ==========================================
+  // These forms are static-hosting safe: they compose a mailto: message and
+  // hand it to the visitor's mail client, so no backend is required.
+
+  const CONTACT_EMAIL = 'alizafarbati@gmail.com';
+
+  function composeMailto(subject, lines) {
+    const body = lines.filter(function (line) { return line !== '' && line != null; }).join('\r\n');
+    return 'mailto:' + CONTACT_EMAIL +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+  }
+
+  function openMailto(href) {
+    window.location.href = href;
+  }
 
   // Contact form
   const contactForm = document.getElementById('contactForm');
@@ -199,24 +214,42 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Simulate submission
+      // Compose the message and hand it to the visitor's mail client
+      const serviceSelect = contactForm.querySelector('select[name="service"]');
+      const budgetSelect = contactForm.querySelector('select[name="budget"]');
+      const nameInput = contactForm.querySelector('input[name="name"]');
+      const emailInput = contactForm.querySelector('input[name="email"]');
+      const messageInput = contactForm.querySelector('textarea[name="message"]');
+
+      const serviceLabel = serviceSelect && serviceSelect.selectedIndex >= 0
+        ? serviceSelect.options[serviceSelect.selectedIndex].text : '';
+      const budgetLabel = budgetSelect && budgetSelect.selectedIndex >= 0
+        ? budgetSelect.options[budgetSelect.selectedIndex].text : '';
+
+      const href = composeMailto('Website enquiry — ' + (serviceLabel || 'General'), [
+        'Name: ' + (nameInput ? nameInput.value.trim() : ''),
+        'Email: ' + (emailInput ? emailInput.value.trim() : ''),
+        'Service: ' + serviceLabel,
+        'Budget: ' + budgetLabel,
+        '',
+        'Message:',
+        messageInput ? messageInput.value.trim() : ''
+      ]);
+
       const submitBtn = contactForm.querySelector('button[type="submit"]');
       const originalText = submitBtn.textContent;
-      submitBtn.textContent = 'Sending...';
-      submitBtn.disabled = true;
+      submitBtn.textContent = 'Opening your email app...';
+
+      openMailto(href);
+
+      if (formSuccess) formSuccess.classList.add('show');
 
       setTimeout(() => {
-        if (formSuccess) {
-          formSuccess.classList.add('show');
-          contactForm.reset();
-        }
         submitBtn.textContent = originalText;
-        submitBtn.disabled = false;
-
-        // Hide success after 5 seconds
+        // Hide success after 8 seconds
         setTimeout(() => {
           if (formSuccess) formSuccess.classList.remove('show');
-        }, 5000);
+        }, 8000);
       }, 1200);
     });
 
@@ -252,15 +285,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
       input.style.borderColor = '';
       const originalText = btn.textContent;
-      btn.textContent = 'Sending...';
-      btn.disabled = true;
+      btn.textContent = 'Opening your email app...';
+
+      openMailto(composeMailto('Free chapter request — Prompt Engineering Guide', [
+        'Please send me the free first chapter.',
+        '',
+        'Email: ' + input.value.trim()
+      ]));
 
       setTimeout(() => {
-        btn.textContent = '✓ Sent! Check your inbox';
+        btn.textContent = 'Request ready in your mail app';
         setTimeout(() => {
           btn.textContent = originalText;
-          btn.disabled = false;
-        }, 3000);
+        }, 4000);
         freeForm.reset();
       }, 1200);
     });
@@ -291,13 +328,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
       input.style.borderColor = '';
       const originalText = btn.textContent;
-      btn.textContent = 'Subscribed ✓';
-      btn.disabled = true;
+      btn.textContent = 'Opening your email app...';
+
+      openMailto(composeMailto('Newsletter subscribe', [
+        'Please add me to the weekly AI & business newsletter.',
+        '',
+        'Email: ' + input.value.trim()
+      ]));
 
       setTimeout(() => {
-        btn.textContent = originalText;
-        btn.disabled = false;
-      }, 3000);
+        btn.textContent = 'Request ready in your mail app';
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 4000);
+      }, 1200);
       newsletterForm.reset();
     });
 
